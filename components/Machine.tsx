@@ -61,7 +61,11 @@ export function Machine({ p }: { p: number }) {
               <text className="tag" x="978" y={y + 4} style={{ fontSize: 11 }}>{["In", "Run", "Out"][i]}</text>
             </g>
           ))}
-          {on && <circle className="core packet" r="5" cx="950" cy="292" />}
+          {on && (
+            <circle className="core" r="5" cx="950" cy="292">
+              <animate attributeName="cy" values="292;350;408;292" dur="1.8s" repeatCount="indefinite" />
+            </circle>
+          )}
         </g>
 
         <g opacity={power}>
@@ -71,9 +75,11 @@ export function Machine({ p }: { p: number }) {
         </g>
         {on && (
           <g>
-            <circle className="core bead" r="4" cy="430" />
-            <circle className="core bead b" r="3" cy="430" />
-            <circle className="core bead c" r="3" cy="430" />
+            {[0, 1.1, 2.2].map((begin) => (
+              <circle key={begin} className="core" r="4" cy="430" cx="160">
+                <animate attributeName="cx" from="160" to="1040" dur="3.4s" begin={`${begin}s`} repeatCount="indefinite" />
+              </circle>
+            ))}
           </g>
         )}
       </svg>

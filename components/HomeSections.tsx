@@ -14,38 +14,45 @@ function lerp(a: number, b: number, t: number) {
 }
 
 const papers = [
-  { id: "note", kind: "note", title: "call them back", body: "third time today", x: 8, y: 14, r: -11, tx: 6, ty: 12 },
-  { id: "mail", kind: "mail", title: "Re: re: re: invoice", body: "which copy is real", x: 54, y: 8, r: 8, tx: 52, ty: 12 },
-  { id: "sheet", kind: "sheet", title: "Q3 sheet", body: "who has the latest", x: 18, y: 54, r: 5, tx: 6, ty: 54 },
-  { id: "grid", kind: "grid", title: "tabs", body: "fourteen of them", x: 60, y: 50, r: -7, tx: 52, ty: 54 },
+  { id: "note", kind: "note", title: "call them back", body: "third time today", calmTitle: "Open jobs", calmBody: "12 on the board", x: 4, y: 6, r: -14, tx: 4, ty: 18 },
+  { id: "mail", kind: "mail", title: "Re: re: re: invoice", body: "which copy is real", calmTitle: "This week", calmBody: "One list", x: 58, y: 2, r: 9, tx: 52, ty: 18 },
+  { id: "sheet", kind: "sheet", title: "Q3 sheet", body: "who has the latest", calmTitle: "Invoices", calmBody: "Paid and due", x: 10, y: 58, r: 6, tx: 4, ty: 56 },
+  { id: "grid", kind: "grid", title: "fourteen tabs", body: "none of them agree", calmTitle: "On hand", calmBody: "One count", x: 62, y: 52, r: -8, tx: 52, ty: 56 },
 ];
 
 export function Chaos() {
   const ref = useRef<HTMLElement>(null);
   const reduced = usePrefersReduced();
   const p = usePin(ref, reduced);
-  const calm = reduced ? 1 : Math.min(1, Math.max(0, (p - 0.15) / 0.7));
+  const calm = reduced ? 1 : Math.min(1, Math.max(0, (p - 0.12) / 0.7));
   return (
     <section className="section pin" ref={ref} id="calm" aria-label="From chaos to one desk">
       <div className="sticky-stage">
         <p className="kicker">The desk</p>
         <h2 className="lede">{calm > 0.72 ? "One place." : "Everything, everywhere."}</h2>
         <div className="desk" aria-hidden="true">
+          <div className="dashboard" style={{ opacity: calm, transform: `scale(${lerp(0.96, 1, calm)})` }}>
+            <div className="dashboard-bar">
+              <span>Today</span>
+              <span>Live</span>
+            </div>
+          </div>
           {papers.map((paper) => (
             <article
               key={paper.id}
-              className={`paper ${paper.kind === "note" ? "note" : ""}`}
+              className={`paper ${paper.kind === "note" ? "note" : ""} ${calm > 0.85 ? "settled" : ""}`}
               style={{
                 left: `${lerp(paper.x, paper.tx, calm)}%`,
                 top: `${lerp(paper.y, paper.ty, calm)}%`,
                 transform: `rotate(${lerp(paper.r, 0, calm)}deg)`,
+                boxShadow: calm > 0.8 ? "none" : undefined,
               }}
             >
-              <strong>{calm > 0.8 ? (paper.id === "note" ? "Open jobs" : paper.id === "mail" ? "This week" : paper.id === "sheet" ? "Invoices" : "On hand") : paper.title}</strong>
-              {paper.kind === "grid" ? (
+              <strong>{calm > 0.62 ? paper.calmTitle : paper.title}</strong>
+              {paper.kind === "grid" && calm < 0.62 ? (
                 <div className="grid-bits">{Array.from({ length: 12 }, (_, i) => <i key={i} />)}</div>
               ) : (
-                <span>{calm > 0.8 ? "In the same view." : paper.body}</span>
+                <span>{calm > 0.62 ? paper.calmBody : paper.body}</span>
               )}
             </article>
           ))}
@@ -60,8 +67,9 @@ export function SiteBuilds() {
   const reduced = usePrefersReduced();
   const p = usePin(ref, reduced);
   const wire = 1;
-  const fill = Math.min(1, Math.max(0, (p - 0.2) / 0.35));
-  const type = Math.min(1, Math.max(0, (p - 0.5) / 0.25));
+  const fill = Math.min(1, Math.max(0, (p - 0.18) / 0.28));
+  const type = Math.min(1, Math.max(0, (p - 0.42) / 0.22));
+  const image = Math.min(1, Math.max(0, (p - 0.58) / 0.22));
   const motion = p > 0.82 || reduced;
   return (
     <section className="section pin" ref={ref} aria-label="A site builds itself">
@@ -75,7 +83,13 @@ export function SiteBuilds() {
           </div>
           <div className="canvas">
             <div className="block wide" style={{ opacity: wire }}>
-              <div className="fill" style={{ opacity: fill }} />
+              <div className="fill" style={{ opacity: fill * (1 - image * 0.35) }} />
+              <div className="picture" style={{ opacity: image }}>
+                <i className="pic-window" />
+                <i className="pic-sill" />
+                <i className="pic-desk" />
+                <i className="pic-chair" />
+              </div>
               <p style={{ opacity: type }}>Aim the work.</p>
               {motion ? <div className="motion-bar"><span /></div> : null}
             </div>
@@ -183,10 +197,22 @@ export function Playground() {
               if (id) onDrop(chain.length, id);
             }}
           >
+            <div className={`flow ${running ? "is-running" : ""}`} aria-hidden="true">
+              <div className="flow-rail" />
+              {(running || step > 0) && chain.length > 0
+                ? [0, 0.28, 0.56].map((offset) => (
+                  <i
+                    key={offset}
+                    className="flow-packet"
+                    style={{ top: `${Math.min(96, ((Math.max(step, 0) + offset) / chain.length) * 100)}%` }}
+                  />
+                ))
+                : null}
+            </div>
             {chain.map((id, index) => (
               <div
                 key={id}
-                className="chain-item"
+                className={`chain-item ${step > index ? "done" : ""} ${step === index ? "hot" : ""}`}
                 onDragOver={(event) => event.preventDefault()}
                 onDrop={(event) => {
                   event.preventDefault();
@@ -206,14 +232,6 @@ export function Playground() {
                 </div>
               </div>
             ))}
-          </div>
-          <div className="flow-line" aria-hidden="true">
-            {running || step >= chain.length ? (
-              <div
-                className="flow-bead"
-                style={{ left: `${chain.length === 0 ? 0 : Math.min(100, (Math.max(step, 0) / chain.length) * 100)}%`, transition: "left 0.6s cubic-bezier(0.22,1,0.36,1)" }}
-              />
-            ) : null}
           </div>
           <div className="runway">{active ? active.detail : step >= chain.length && chain.length > 0 ? "This is a Tuesday." : "Nothing is moving yet."}</div>
           <Magnetic>
