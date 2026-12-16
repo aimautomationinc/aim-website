@@ -1,6 +1,6 @@
 # Aim Automation Inc.
 
-The public site and client portal for Aim Automation Inc. Custom software, apps, websites, and business automations. Monsey, New York.
+The public site and client portal for Aim Automation Inc. Custom software, apps, websites, and business automations.
 
 The homepage is a scroll story. The page stays still while a machine assembles: custom software, then an app, a website, and an automation. At the end it powers on and the savings counter — the sum of every client’s savings, plus a baseline you can edit — rolls up and keeps ticking for the visit.
 

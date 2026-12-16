@@ -154,7 +154,7 @@ export function Hero({ savings }: { savings: PublicSnapshot["savings"] }) {
   return (
     <section className="hero" aria-label="Aim the work">
       <div className="hero-top">
-        <p className="kicker"><span className="full">Aim Automation Inc. · Monsey, New York</span><span className="short">Aim · Monsey</span></p>
+        <span />
         <button className="text-btn" type="button" onClick={() => { target.current = 1; }}>Skip</button>
       </div>
       <div className="hero-copy">

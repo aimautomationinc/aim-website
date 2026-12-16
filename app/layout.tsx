@@ -16,11 +16,10 @@ const themeScript = `(function(){try{var q=new URLSearchParams(location.search);
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://aimautomationinc.com"),
   title: { default: "Aim Automation Inc.", template: "%s · Aim Automation" },
-  description: "Custom software, apps, websites, and business automations for companies. Monsey, New York.",
+  description: "Custom software, apps, websites, and business automations for companies.",
   openGraph: {
     title: "Aim Automation Inc.",
     description: "Aim the work. Automate the rest.",
-    images: ["/og.png"],
   },
   icons: {
     icon: [{ url: "/favicon.ico" }, { url: "/favicon-32.png", sizes: "32x32", type: "image/png" }],

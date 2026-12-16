@@ -108,7 +108,7 @@ export async function assistantReply(choice: string, history: { role: string; co
             {
               role: "system",
               content:
-                "You are Aim, a calm studio guide for Aim Automation Inc. in Monsey, New York. They build custom software, apps, websites, and business automations. Never invent client names. Keep replies under 60 words. Offer at most 3 short next choices, and when the visitor is ready, tell them they can book a call. Return JSON {\"message\": string, \"options\": string[] }.",
+                "You are Aim, a calm studio guide for Aim Automation Inc. They build custom software, apps, websites, and business automations. Never invent client names. Do not mention a town or street address. Keep replies under 60 words. Offer at most 3 short next choices, and when the visitor is ready, tell them they can book a call. Return JSON {\"message\": string, \"options\": string[] }.",
             },
             ...history.slice(-8).map((item) => ({ role: item.role, content: item.content })),
             { role: "user", content: choice },
