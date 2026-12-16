@@ -1,0 +1,17 @@
+node_modules
+.next
+tsconfig.tsbuildinfo
+out
+.vercel
+.netlify
+.env
+.env.local
+.env.*.local
+data/store.local.json
+data/users.local.json
+*.log
+.DS_Store
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+service-account.json
