@@ -1,0 +1,31 @@
+[
+  {
+    "email": "owner@aimautomation.demo",
+    "password": "AimOwner-2026",
+    "role": "admin"
+  },
+  {
+    "email": "jordan@northline.example",
+    "password": "Northline-2026",
+    "role": "client",
+    "clientId": "northline"
+  },
+  {
+    "email": "avery@lumen.example",
+    "password": "Lumen-2026",
+    "role": "client",
+    "clientId": "lumen"
+  },
+  {
+    "email": "samir@kepler.example",
+    "password": "Kepler-2026",
+    "role": "client",
+    "clientId": "kepler"
+  },
+  {
+    "email": "remy@harbor.example",
+    "password": "Harbor-2026",
+    "role": "client",
+    "clientId": "harbor"
+  }
+]

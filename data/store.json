@@ -1,0 +1,271 @@
+{
+  "settings": {
+    "savingsBaseline": 760000,
+    "hourlyRate": 52
+  },
+  "clients": [
+    {
+      "id": "northline",
+      "company": "Northline Facilities",
+      "contact": "Jordan Hale",
+      "email": "jordan@northline.example",
+      "monthlyFee": 2800,
+      "annualRunRate": 186000,
+      "stripeCustomerId": null,
+      "projects": [
+        {
+          "id": "nl-dispatch",
+          "name": "Dispatch system",
+          "summary": "Techs see the day, the office stops retyping the board, and a visit confirms itself.",
+          "status": "Live",
+          "started": "2026-02-02",
+          "delivered": "2026-05-18",
+          "links": [{ "label": "Open project", "href": "https://example.com/northline/dispatch" }],
+          "cost": 36000,
+          "savings": 428000,
+          "hoursReturned": 640
+        },
+        {
+          "id": "nl-site",
+          "name": "Request site",
+          "summary": "A public site that takes a service request and files it where the work starts.",
+          "status": "Live",
+          "started": "2026-03-10",
+          "delivered": "2026-04-22",
+          "links": [{ "label": "Open site", "href": "https://example.com/northline" }],
+          "cost": 12000,
+          "savings": 74000,
+          "hoursReturned": 120
+        }
+      ],
+      "invoices": [
+        {
+          "id": "nl-setup",
+          "label": "Dispatch system — first half",
+          "amount": 18000,
+          "issued": "2026-02-02",
+          "status": "Paid",
+          "kind": "invoice",
+          "paidAt": "2026-02-04"
+        },
+        {
+          "id": "nl-balance",
+          "label": "Dispatch system — balance",
+          "amount": 30000,
+          "issued": "2026-05-18",
+          "status": "Paid",
+          "kind": "invoice",
+          "paidAt": "2026-05-20"
+        },
+        {
+          "id": "nl-nov",
+          "label": "November care",
+          "amount": 2800,
+          "issued": "2026-11-01",
+          "status": "Paid",
+          "kind": "subscription",
+          "paidAt": "2026-11-01"
+        },
+        {
+          "id": "nl-dec",
+          "label": "December care",
+          "amount": 2800,
+          "issued": "2026-12-01",
+          "status": "Due",
+          "kind": "subscription"
+        }
+      ]
+    },
+    {
+      "id": "lumen",
+      "company": "Lumen Practice Group",
+      "contact": "Avery Cho",
+      "email": "avery@lumen.example",
+      "monthlyFee": 1900,
+      "annualRunRate": 112000,
+      "stripeCustomerId": null,
+      "projects": [
+        {
+          "id": "lu-reminders",
+          "name": "Reminder app",
+          "summary": "Patients get a text, the front desk stops calling down the list.",
+          "status": "Live",
+          "started": "2026-01-14",
+          "delivered": "2026-04-02",
+          "links": [{ "label": "Open project", "href": "https://example.com/lumen/reminders" }],
+          "cost": 28000,
+          "savings": 246000,
+          "hoursReturned": 480
+        },
+        {
+          "id": "lu-intake",
+          "name": "Intake site",
+          "summary": "New patients finish the forms before they arrive.",
+          "status": "Live",
+          "started": "2026-04-08",
+          "delivered": "2026-06-01",
+          "links": [{ "label": "Open site", "href": "https://example.com/lumen" }],
+          "cost": 9000,
+          "savings": 68000,
+          "hoursReturned": 90
+        }
+      ],
+      "invoices": [
+        {
+          "id": "lu-build",
+          "label": "Reminder app",
+          "amount": 28000,
+          "issued": "2026-04-02",
+          "status": "Paid",
+          "kind": "invoice",
+          "paidAt": "2026-04-06"
+        },
+        {
+          "id": "lu-dec",
+          "label": "December care",
+          "amount": 1900,
+          "issued": "2026-12-01",
+          "status": "Paid",
+          "kind": "subscription",
+          "paidAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "kepler",
+      "company": "Kepler Parts",
+      "contact": "Samir Adeyemi",
+      "email": "samir@kepler.example",
+      "monthlyFee": 3600,
+      "annualRunRate": 248000,
+      "stripeCustomerId": null,
+      "projects": [
+        {
+          "id": "ke-stock",
+          "name": "Inventory automation",
+          "summary": "Orders, stock, and the sheet agree with each other.",
+          "status": "Live",
+          "started": "2025-11-03",
+          "delivered": "2026-03-16",
+          "links": [{ "label": "Open project", "href": "https://example.com/kepler/stock" }],
+          "cost": 44000,
+          "savings": 610000,
+          "hoursReturned": 900
+        },
+        {
+          "id": "ke-portal",
+          "name": "Counter portal",
+          "summary": "The counter looks up a part without a phone call to the warehouse.",
+          "status": "In progress",
+          "started": "2026-10-06",
+          "links": [],
+          "cost": 22000,
+          "savings": 154000,
+          "hoursReturned": 260
+        }
+      ],
+      "invoices": [
+        {
+          "id": "ke-build",
+          "label": "Inventory automation",
+          "amount": 44000,
+          "issued": "2026-03-16",
+          "status": "Paid",
+          "kind": "invoice",
+          "paidAt": "2026-03-18"
+        },
+        {
+          "id": "ke-portal-1",
+          "label": "Counter portal — first invoice",
+          "amount": 11000,
+          "issued": "2026-10-06",
+          "status": "Due",
+          "kind": "invoice"
+        },
+        {
+          "id": "ke-dec",
+          "label": "December care",
+          "amount": 3600,
+          "issued": "2026-12-01",
+          "status": "Scheduled",
+          "kind": "subscription"
+        }
+      ]
+    },
+    {
+      "id": "harbor",
+      "company": "Harbor Goods",
+      "contact": "Remy Santos",
+      "email": "remy@harbor.example",
+      "monthlyFee": 1400,
+      "annualRunRate": 64000,
+      "stripeCustomerId": null,
+      "projects": [
+        {
+          "id": "ha-orders",
+          "name": "Order flow",
+          "summary": "A new order texts the buyer and writes the row.",
+          "status": "Handed off",
+          "started": "2026-05-04",
+          "delivered": "2026-07-20",
+          "links": [{ "label": "Open project", "href": "https://example.com/harbor/orders" }],
+          "cost": 18000,
+          "savings": 132000,
+          "hoursReturned": 210
+        }
+      ],
+      "invoices": [
+        {
+          "id": "ha-build",
+          "label": "Order flow",
+          "amount": 18000,
+          "issued": "2026-07-20",
+          "status": "Paid",
+          "kind": "invoice",
+          "paidAt": "2026-07-22"
+        },
+        {
+          "id": "ha-dec",
+          "label": "December care",
+          "amount": 1400,
+          "issued": "2026-12-01",
+          "status": "Due",
+          "kind": "subscription"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "hvac",
+      "sector": "Regional HVAC company",
+      "before": "The day lived in a group text and a spreadsheet nobody trusted after noon. Calls were returned twice, or not at all.",
+      "built": "A job app for the techs, a short public site for requests, and a confirmation that sends itself when a visit is set.",
+      "result": "The board is the work. The office stopped retyping it.",
+      "metricLabel": "a year returned to the work",
+      "metricValue": 502000,
+      "hours": 760
+    },
+    {
+      "id": "clinic",
+      "sector": "Multi-location clinic",
+      "before": "Reminders were a person and a list. Intake was a clipboard in the waiting room.",
+      "built": "A reminder app, an intake site, and a quiet handoff into the schedule the desk already uses.",
+      "result": "Patients arrive prepared. The list does not need a person attached to it.",
+      "metricLabel": "a year kept, across the locations",
+      "metricValue": 314000,
+      "hours": 570
+    },
+    {
+      "id": "parts",
+      "sector": "Parts distributor",
+      "before": "Stock, the order inbox, and the sheet each told a different story. The counter called the warehouse to find out which one was lying.",
+      "built": "An automation that reserves the part when the order lands, and a counter lookup so the answer is already there.",
+      "result": "One count. The phone at the warehouse got quieter.",
+      "metricLabel": "a year, in hours and mis-picks avoided",
+      "metricValue": 764000,
+      "hours": 1160
+    }
+  ],
+  "leads": []
+}
