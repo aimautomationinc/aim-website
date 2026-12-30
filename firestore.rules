@@ -1,0 +1,62 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && (
+        request.auth.token.admin == true ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isSelf(clientId) {
+      return signedIn() && request.auth.uid == clientId;
+    }
+
+    // Public counter reads this single document. It stores totals only.
+    match /settings/{id} {
+      allow read: if id == "public" || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /caseStudies/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /leads/{id} {
+      allow create: if request.resource.data.keys().hasOnly([
+        "name", "email", "company", "message", "topic", "createdAt"
+      ]);
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /admins/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow write: if isAdmin();
+    }
+
+    match /clients/{clientId} {
+      allow read: if isAdmin() || isSelf(clientId);
+      allow create, update, delete: if isAdmin();
+
+      match /projects/{projectId} {
+        allow read: if isAdmin() || isSelf(clientId);
+        allow write: if isAdmin();
+      }
+
+      match /invoices/{invoiceId} {
+        allow read: if isAdmin() || isSelf(clientId);
+        allow write: if isAdmin();
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
